@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter</title>
+    <!---Link My Stylesheet-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="container">
+        <div id="body">
+            <h2>Character Counter</h2>
+            <textarea name="" id="inputbox" placeholder="Enter Your Message"></textarea>
+            <div id="counter">
+            <p > 
+                <span id="used">o</span>
+                /
+                <span id="limit">200</span>
+            </p>
+            <p id="status">
+                Keep Typing...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const inputBox = document.getElementById("inputbox")
+        const used = document.getElementById("used")
+        const limit = document.getElementById("limit")
+        const status = document.getElementById("status")
+
+        inputBox.addEventListener("input",function(){
+            used.textContent = inputBox.value.length
+
+            if(inputBox.value.length > 150 ){
+                status.textContent = "Almost There!"
+                status.classList.remove("warning")    
+            }
+            else{
+                status.textContent = "Keep Typing!"
+            }
+            if(inputBox.value.length >= 170){
+                status.textContent = "Nearly Reached Limit!"
+                status.classList.remove("warning")
+            }
+            if(inputBox.value.length > 200){
+                status.textContent = "Limit reached!"
+                status.classList.add("warning")
+            }
+        })
+    </script>
+
+
+</body>
+</html>
